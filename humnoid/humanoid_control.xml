@@ -1,0 +1,55 @@
+<mujoco>
+  <option gravity="0 0 -9.81" timestep="0.003"/>
+
+  <worldbody>
+    <body name="torso" pos="0 0 1">
+      <freejoint/>
+      <geom type="box" size="0.05 0.03 0.1"/>
+
+      <!-- LEFT LEG -->
+      <body pos="0.05 0 -0.1">
+        <joint name="l_hip" type="hinge" axis="1 0 0" damping="5"/>
+        <geom type="capsule" size="0.03 0.2"/>
+
+        <body pos="0 0 -0.2">
+          <joint name="l_knee" type="hinge" axis="1 0 0" damping="5"/>
+          <geom type="capsule" size="0.03 0.2"/>
+
+          <body pos="0 0 -0.2">
+            <joint name="l_ankle" type="hinge" axis="1 0 0" damping="5"/>
+            <geom type="box" size="0.05 0.03 0.02"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- RIGHT LEG -->
+      <body pos="-0.05 0 -0.1">
+        <joint name="r_hip" type="hinge" axis="1 0 0" damping="5"/>
+        <geom type="capsule" size="0.03 0.2"/>
+
+        <body pos="0 0 -0.2">
+          <joint name="r_knee" type="hinge" axis="1 0 0" damping="5"/>
+          <geom type="capsule" size="0.03 0.2"/>
+
+          <body pos="0 0 -0.2">
+            <joint name="r_ankle" type="hinge" axis="1 0 0" damping="5"/>
+            <geom type="box" size="0.05 0.03 0.02"/>
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <!-- 🔥 STABLE ACTUATORS -->
+  <actuator>
+    <motor joint="l_hip" gear="120" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor joint="l_knee" gear="120" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor joint="l_ankle" gear="120" ctrllimited="true" ctrlrange="-1 1"/>
+
+    <motor joint="r_hip" gear="120" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor joint="r_knee" gear="120" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor joint="r_ankle" gear="120" ctrllimited="true" ctrlrange="-1 1"/>
+  </actuator>
+
+</mujoco>

@@ -1,0 +1,79 @@
+<robot name="agum_robot">
+
+  <link name="world"/>
+
+  <link name="torso">
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.02" iyy="0.02" izz="0.02" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <box size="0.2 0.1 0.3"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.2 0.1 0.3"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="root_joint" type="fixed">
+    <parent link="world"/>
+    <child link="torso"/>
+  </joint>
+
+  <!-- LEFT LEG -->
+
+  <link name="left_thigh"/>
+  <joint name="left_hip" type="revolute">
+    <parent link="torso"/>
+    <child link="left_thigh"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5" upper="1.0" effort="10" velocity="5"/>
+  </joint>
+
+  <link name="left_calf"/>
+  <joint name="left_knee" type="revolute">
+    <parent link="left_thigh"/>
+    <child link="left_calf"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.0" upper="0" effort="10" velocity="5"/>
+  </joint>
+
+  <link name="left_foot"/>
+  <joint name="left_ankle" type="revolute">
+    <parent link="left_calf"/>
+    <child link="left_foot"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5" upper="0.5" effort="10" velocity="5"/>
+  </joint>
+
+  <!-- RIGHT LEG -->
+
+  <link name="right_thigh"/>
+  <joint name="right_hip" type="revolute">
+    <parent link="torso"/>
+    <child link="right_thigh"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.0" upper="1.5" effort="10" velocity="5"/>
+  </joint>
+
+  <link name="right_calf"/>
+  <joint name="right_knee" type="revolute">
+    <parent link="right_thigh"/>
+    <child link="right_calf"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="2.0" effort="10" velocity="5"/>
+  </joint>
+
+  <link name="right_foot"/>
+  <joint name="right_ankle" type="revolute">
+    <parent link="right_calf"/>
+    <child link="right_foot"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-0.5" upper="0.5" effort="10" velocity="5"/>
+  </joint>
+
+</robot>

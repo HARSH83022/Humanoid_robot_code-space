@@ -1,0 +1,13 @@
+langchain
+openai
+sentence-transformers
+faiss-cpu
+pypdf
+numpy
+tqdmfastapi
+uvicorn
+langchain
+langsmith
+python-dotenv
+google-generativeai
+langchain-google-genai

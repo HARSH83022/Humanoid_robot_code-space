@@ -1,0 +1,88 @@
+<mujoco model="agum_final">
+
+  <compiler angle="degree" coordinate="local" inertiafromgeom="true"/>
+  <option timestep="0.003" gravity="0 0 -9.81"/>
+
+  <default>
+    <geom type="capsule" contype="1" conaffinity="1" friction="2.5 1 1"/>
+    <joint damping="3" armature="0.02"/>
+    <position kp="60" kv="8"/>
+  </default>
+
+  <worldbody>
+    <geom type="plane" size="5 5 0.1"/>
+
+    <!-- TORSO -->
+    <body name="torso" pos="0 0 0.9">
+      <freejoint/>
+      <geom type="box" size="0.1 0.05 0.15" mass="1.2"/>
+
+      <!-- ================= LEFT LEG ================= -->
+      <body pos="0.08 0 -0.15">
+        <joint name="servo_3_left_hip_roll" axis="1 0 0"/>
+        <geom type="sphere" size="0.03" mass="0.1"/>
+
+        <body pos="0 0 0">
+          <joint name="servo_4_left_hip_pitch" axis="0 1 0"/>
+          <geom size="0.025 0.11" pos="0 0 -0.11" mass="0.25"/>
+
+          <body pos="0 0 -0.22">
+            <joint name="servo_5_left_knee_pitch" axis="0 1 0"/>
+            <geom size="0.022 0.09" pos="0 0 -0.09" mass="0.2"/>
+
+            <body pos="0 0 -0.18">
+              <joint name="servo_6_left_ankle_pitch" axis="0 1 0"/>
+              <geom size="0.02 0.03" pos="0 0 -0.03" mass="0.08"/>
+
+              <body pos="0 0 -0.06">
+                <joint name="servo_7_left_ankle_roll" axis="1 0 0"/>
+                <geom type="box" size="0.05 0.06 0.015" mass="0.12"/>
+              </body>
+
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ================= RIGHT LEG ================= -->
+      <body pos="-0.08 0 -0.15">
+        <joint name="servo_12_right_hip_roll" axis="1 0 0"/>
+        <geom type="sphere" size="0.03" mass="0.1"/>
+
+        <body pos="0 0 0">
+          <joint name="servo_11_right_hip_pitch" axis="0 -1 0"/>
+          <geom size="0.025 0.11" pos="0 0 -0.11" mass="0.25"/>
+
+          <body pos="0 0 -0.22">
+            <joint name="servo_10_right_knee_pitch" axis="0 -1 0"/>
+            <geom size="0.022 0.09" pos="0 0 -0.09" mass="0.2"/>
+
+            <body pos="0 0 -0.18">
+              <joint name="servo_9_right_ankle_pitch" axis="0 -1 0"/>
+              <geom size="0.02 0.03" pos="0 0 -0.03" mass="0.08"/>
+
+              <body pos="0 0 -0.06">
+                <joint name="servo_8_right_ankle_roll" axis="1 0 0"/>
+                <geom type="box" size="0.05 0.06 0.015" mass="0.12"/>
+              </body>
+
+            </body>
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <!-- ACTUATORS -->
+  <actuator>
+    <position name="left_hip_pitch_act" joint="servo_4_left_hip_pitch"/>
+    <position name="left_knee_act" joint="servo_5_left_knee_pitch"/>
+    <position name="left_ankle_pitch_act" joint="servo_6_left_ankle_pitch"/>
+
+    <position name="right_hip_pitch_act" joint="servo_11_right_hip_pitch"/>
+    <position name="right_knee_act" joint="servo_10_right_knee_pitch"/>
+    <position name="right_ankle_pitch_act" joint="servo_9_right_ankle_pitch"/>
+  </actuator>
+
+</mujoco>
